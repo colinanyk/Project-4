@@ -1,4 +1,4 @@
-# CS 2430 — Project Plan (Plan + Trace)
+# Project Plan 
 
 Programming Project 4 (Team): Monopoly Simulation. Updated at least twice per project; each Done task includes an evidence pointer. The detailed 36-card backlog is in `docs/Ticket_List.xlsx`; the tasks below group those cards (card numbers shown in the Notes column).
 
