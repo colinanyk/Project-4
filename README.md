@@ -34,3 +34,6 @@ The configured project SDK and output directory are also available in
 
 The program prints the initialized board, the first ten squares, five simulated
 turns, landing statistics, remaining card deck status, and the final move count.
+
+Turn, movement, doubles, card, jail, and landing pseudocode is documented in
+[docs/pseudocode.md](docs/pseudocode.md).
