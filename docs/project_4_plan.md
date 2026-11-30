@@ -1,4 +1,4 @@
-# Project Plan 
+# Project Plan
 
 Programming Project 4 (Team): Monopoly Simulation. The detailed 36-card backlog is in `docs/Ticket_List.xlsx`; the tasks below group those cards (card numbers shown in the Notes column).
 
@@ -6,7 +6,7 @@ Programming Project 4 (Team): Monopoly Simulation. The detailed 36-card backlog 
 
 - **Course / Term:** CS 2430, section 501 / Term 2026
 - **Project:** Project 4 (Team) – Monopoly Simulation
-- **Team:** CADD 
+- **Team:** CADD
 - **Start Date:** 11/18/2026
 - **Due Date:** 12/06/2026
 - **Checkpoint Date (mid-project):** 11/29/2026
@@ -56,7 +56,7 @@ Roles are assigned per project and rotate between projects. Each member holds a 
 | 14 | README and CONTRIBUTIONS.md | Communications Lead; Team | 12/05 | NS | | Cards 32–33 |
 | 15 | Screencast (≤ 10 min, all members) and final submission packaging | Communications Lead; Team | 12/06 | NS | | Cards 35–36; after tasks 12 and 14 |
 
-## 6) Verification Plan 
+## 6) Verification Plan
 
 Owner: Colin Nykanen
 

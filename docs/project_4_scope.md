@@ -1,6 +1,6 @@
 # Project 4 Scope – Monopoly Simulation
 
-**Team:** CADD| **Members:** David Arreola, Anna Le, Colin Nykanen, Dayanna Porta Ayllon | **Course:** CS 2430, section 501 | **Project:** Programming Project 4 
+**Team:** CADD| **Members:** David Arreola, Anna Le, Colin Nykanen, Dayanna Porta Ayllon | **Course:** CS 2430, section 501 | **Project:** Programming Project 4
 
 This scope document defines the required features, constraints, deliverables, and out-of-scope items of Programming Project 4.
 

@@ -37,3 +37,6 @@ turns, landing statistics, remaining card deck status, and the final move count.
 
 Turn, movement, doubles, card, jail, and landing pseudocode is documented in
 [docs/pseudocode.md](docs/pseudocode.md).
+
+The major components, responsibilities, state model, and data flow are documented
+in [docs/architecture.md](docs/architecture.md).
