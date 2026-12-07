@@ -1,5 +1,8 @@
 # Strategy Comparison and Anomaly Review
 
+The report's [methodology](METHODOLOGY.md) explains the board model, rules,
+simulation parameters, independent runs, and measurement conventions.
+
 Analysis date: 2026-12-06. Source: all 80 CSV datasets in
 `data/strategy-a` and `data/strategy-b`, summarized in
 [data/SUMMARY.md](../data/SUMMARY.md) and
