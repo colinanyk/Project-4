@@ -36,6 +36,14 @@ The program prints the initialized board, the first ten squares, five simulated
 turns, landing statistics, remaining card deck status, and the final move count.
 Each completed turn records one landing on its final square after all rolls and
 card effects. Intermediate squares are not counted; the move count tracks turns.
+Players keep Get Out of Jail Free cards until jailed, then use one before rolling
+and return it to the originating deck's discard pile.
+The turn engine uses jail Strategy A: if no card is held, the player is assumed
+to pay $50 and leaves jail before rolling on the next turn.
+To select Strategy B, construct the engine with
+`new MonopolyTurnEngine(board, JailStrategy.B)`. Without a held card, it tries
+doubles once per turn for three jail turns, then assumes payment on turn four.
+Successful jail doubles move by that roll's total without granting an extra roll.
 
 Turn, movement, doubles, card, jail, and landing pseudocode is documented in
 [docs/pseudocode.md](docs/pseudocode.md).

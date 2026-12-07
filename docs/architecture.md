@@ -109,22 +109,20 @@ modify the board's landing counts.
 
 ## Jail Strategy
 
-Jail behavior is isolated behind `JailStrategy` so the simulation policy can be
-changed without rewriting the movement engine.
+`JailStrategy` selects policy A or B through the turn-engine constructor.
+The one-argument constructor defaults to A. Both policies use a held Get Out
+of Jail Free card first and return it to its originating deck.
 
-The default movement strategy supports these exit choices, in order:
+Strategy A otherwise assumes payment and exits before rolling on the next turn.
+Strategy B otherwise rolls once per jail turn for up to three turns. A successful
+doubles attempt leaves jail and moves by that roll without an extra roll. A
+failed attempt ends the turn in jail. After three failures, the fourth turn
+assumes payment and rolls normally. Money is not tracked.
 
-1. use a Get Out of Jail Free card;
-2. pay the configured jail fee;
-3. roll doubles.
-
-If doubles are not rolled during the configured maximum jail turn count, the
-player pays the fee or uses the selected fallback rule and moves to the
-resulting position.
-
-Rolling doubles for exit is not also an ordinary extra-turn doubles sequence.
-The turn engine resolves the jail exit first, then either performs the player's
-out-of-jail move or ends the turn according to configured rules.
+`Player` stores jail status separately from position and tracks failed/attempted
+jail rolls across turns. Jail entry and exit reset the attempt counter. The
+engine resolves destination effects and records exactly one final landing per
+turn, including failed jail attempts.
 
 ## Simulation Runner and Data Output
 
