@@ -4,9 +4,18 @@ public class MonopolyTurnEngine {
     private static final int BOARD_SIZE = 40;
 
     private final MonopolyBoard board;
+    private final JailStrategy jailStrategy;
 
     public MonopolyTurnEngine(MonopolyBoard board) {
+        this(board, JailStrategy.A);
+    }
+
+    public MonopolyTurnEngine(MonopolyBoard board, JailStrategy jailStrategy) {
+        if (jailStrategy == null) {
+            throw new IllegalArgumentException("Jail strategy must not be null");
+        }
         this.board = board;
+        this.jailStrategy = jailStrategy;
     }
 
     public DiceRoll rollDice() {
@@ -58,7 +67,7 @@ public class MonopolyTurnEngine {
             case MOVE_BACK -> advanceFromCard(player,
                     Math.floorMod(player.getPosition() - card.amount(), BOARD_SIZE));
             case GO_TO_JAIL -> handleGoToJail(player);
-            case GET_OUT_OF_JAIL_FREE -> player.receiveGetOutOfJailFreeCard(card);
+            case GET_OUT_OF_JAIL_FREE -> player.receiveGetOutOfJailFreeCard(card, deck);
             case COLLECT, PAY, COLLECT_FROM_EACH_PLAYER, PAY_EACH_PLAYER, REPAIRS -> {
                 // Money and property are outside this simulator's tracked state.
             }
@@ -90,16 +99,32 @@ public class MonopolyTurnEngine {
         player.resetTurn();
         System.out.println("\n--- " + player.getName() + "'s Turn ---");
 
+        DiceRoll jailExitRoll = null;
         if (player.isJailed()) {
-            System.out.println("  " + player.getName() + " remains in Jail.");
-            return finishTurn(player);
+            if (player.useGetOutOfJailFreeCard()) {
+                System.out.println("  " + player.getName() + " used a Get Out of Jail Free card.");
+            } else if (jailStrategy == JailStrategy.B && player.getJailAttempts() < 3) {
+                DiceRoll attempt = rollDice();
+                player.recordJailAttempt();
+                System.out.println("  Jail attempt " + player.getJailAttempts() + ": " + attempt);
+                if (!attempt.isDoubles()) {
+                    return finishTurn(player);
+                }
+                player.leaveJail();
+                jailExitRoll = attempt;
+            } else {
+                player.leaveJail();
+                System.out.println("  " + player.getName() + " pays $50 and leaves Jail.");
+            }
         }
 
         while (true) {
-            DiceRoll roll = rollDice();
+            boolean exitingOnDoubles = jailExitRoll != null;
+            DiceRoll roll = exitingOnDoubles ? jailExitRoll : rollDice();
+            jailExitRoll = null;
             System.out.println("Rolled: " + roll);
 
-            if (roll.isDoubles()) {
+            if (roll.isDoubles() && !exitingOnDoubles) {
                 player.recordDoubles();
                 System.out.println("  Consecutive doubles: " + player.getConsecutiveDoubles());
                 if (player.getConsecutiveDoubles() >= 3) {
@@ -125,7 +150,7 @@ public class MonopolyTurnEngine {
                 System.out.println("  " + player.getName() + " is in Jail!");
                 return finishTurn(player);
             }
-            if (!roll.isDoubles()) {
+            if (!roll.isDoubles() || exitingOnDoubles) {
                 break;
             }
         }

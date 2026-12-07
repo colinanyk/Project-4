@@ -19,6 +19,8 @@ public final class MonopolyVerification {
         verifyDeck(new ChanceDeck());
         verifyDeck(new CommunityChestDeck());
         verifyGetOutOfJailFreeTracking();
+        verifyStrategyA();
+        verifyStrategyB();
         System.out.println("All Monopoly verification checks passed.");
     }
 
@@ -187,11 +189,12 @@ public final class MonopolyVerification {
                 "Jail entry must reset doubles and prevent an extra roll");
         check(board.getSquare(Player.JAIL_POSITION).getLandingCount() == 1,
                 "Jail entry must record arrival at square 10");
-        check(engine.completeTurn(player) == Player.JAIL_POSITION && player.isJailed(),
-                "Jail status must persist across turns");
-        check(!player.wasSentToJailThisTurn() && engine.getRollCount() == 1,
-                "New turn must clear the entry flag without rolling or clearing jail status");
-        checkFinalLanding(board, Player.JAIL_POSITION, 2);
+        player.resetTurn();
+        check(player.isJailed() && player.getPosition() == Player.JAIL_POSITION,
+                "Resetting turn state must preserve jail status before the exit decision");
+        check(!player.wasSentToJailThisTurn(),
+                "Resetting turn state must clear the jail-entry flag");
+        checkFinalLanding(board, Player.JAIL_POSITION, 1);
 
         Player visitor = new Player("just-visiting");
         ScriptedTurnEngine visitorEngine = new ScriptedTurnEngine(
@@ -335,20 +338,96 @@ public final class MonopolyVerification {
     }
 
     private static void verifyGetOutOfJailFreeTracking() {
-        ChanceDeck deck = new ChanceDeck();
-        MonopolyCard jailFreeCard = null;
+        MonopolyBoard board = new MonopolyBoard();
+        Player player = new Player("verification");
+        acquireJailFreeCard(board, player, board.getChanceDeck(), "Chance");
+        acquireJailFreeCard(board, player, board.getCommunityChestDeck(), "Community Chest");
+        check(player.getGetOutOfJailFreeCards().size() == 2,
+                "Player must track one jail-free card from each deck");
+        check(!player.useGetOutOfJailFreeCard(), "A visiting player must not use a jail-free card");
+        check(board.getChanceDeck().getDiscardCount() == 15
+                        && board.getCommunityChestDeck().getDiscardCount() == 15,
+                "Held cards must not be discarded");
+        expectIllegalArgument(
+                () -> player.receiveGetOutOfJailFreeCard(
+                        player.getGetOutOfJailFreeCards().get(0), board.getChanceDeck()),
+                "Duplicate ownership must be rejected");
+
+        player.sendToJail();
+        ScriptedTurnEngine engine = new ScriptedTurnEngine(
+                board, List.of(new DiceRoll(1, 2), new DiceRoll(1, 2)));
+        check(engine.completeTurn(player) == 13 && !player.isJailed(),
+                "Using a card must leave jail and allow normal movement in the same turn");
+        check(player.getGetOutOfJailFreeCards().size() == 1
+                        && board.getChanceDeck().getDiscardCount() == 16
+                        && board.getCommunityChestDeck().getDiscardCount() == 15,
+                "Used Chance card must return only to its original deck");
+        player.sendToJail();
+        check(engine.completeTurn(player) == 13 && !player.isJailed(),
+                "Community Chest card must also allow jail exit and normal movement");
+        check(player.getGetOutOfJailFreeCards().isEmpty()
+                        && board.getCommunityChestDeck().getDiscardCount() == 16,
+                "Used Community Chest card must return to its original deck");
+        checkFinalLanding(board, 13, 2);
+        check(!player.useGetOutOfJailFreeCard(), "A used card must not be usable again");
+        verifyReturnedDeck(board.getChanceDeck());
+        verifyReturnedDeck(board.getCommunityChestDeck());
+    }
+
+    private static void acquireJailFreeCard(
+            MonopolyBoard board, Player player, CardDeck deck, String name) {
+        int initialHandSize = player.getGetOutOfJailFreeCards().size();
         for (int i = 0; i < 16; i++) {
             MonopolyCard card = deck.draw();
             if (card.isGetOutOfJailFree()) {
-                jailFreeCard = card;
+                new MonopolyTurnEngine(board).processCard(card, player, deck, name);
+            } else {
+                deck.discard(card);
+            }
+            int heldCount = player.getGetOutOfJailFreeCards().size() - initialHandSize;
+            check(deck.size() + deck.getDiscardCount() + heldCount == 16,
+                    "Draw pile, discard pile, and held cards must total 16 during acquisition");
+        }
+    }
+
+    private static void verifyReturnedDeck(CardDeck deck) {
+        Set<String> ids = new HashSet<>();
+        int jailFreeCount = 0;
+        for (int i = 0; i < 16; i++) {
+            MonopolyCard card = deck.draw();
+            check(card != null && ids.add(card.id()),
+                    "Returned deck must reshuffle with 16 unique cards");
+            if (card.isGetOutOfJailFree()) {
+                jailFreeCount++;
             }
         }
+        check(jailFreeCount == 1, "Returned deck must contain exactly one jail-free card");
+    }
 
-        check(jailFreeCard != null, "Chance deck must include a Get Out of Jail Free card");
-        Player player = new Player("verification");
-        player.receiveGetOutOfJailFreeCard(jailFreeCard);
-        check(player.getGetOutOfJailFreeCards().size() == 1,
-                "Player must track the Get Out of Jail Free card separately");
+    private static void verifyStrategyA() {
+        MonopolyBoard board = new MonopolyBoard();
+        Player player = new Player("strategy-a-payment");
+        player.sendToJail();
+        ScriptedTurnEngine engine = new ScriptedTurnEngine(
+                board, List.of(new DiceRoll(1, 2)));
+        check(engine.completeTurn(player) == 13 && !player.isJailed(),
+                "Strategy A must assume payment and move on the next turn without a card");
+        check(!player.wasSentToJailThisTurn() && engine.getRollCount() == 1,
+                "Payment exit must reset jail-entry state and roll normally");
+        checkFinalLanding(board, 13, 1);
+
+        MonopolyCard advanceGo = new MonopolyCard(
+                "TEST_GO", "Advance to Go", CardEffect.ADVANCE_TO, 200, 0);
+        MonopolyBoard cardBoard = boardWithCards(advanceGo, advanceGo);
+        Player cardPlayer = new Player("strategy-a-destination");
+        cardPlayer.sendToJail();
+        ScriptedTurnEngine cardEngine = new ScriptedTurnEngine(
+                cardBoard, List.of(new DiceRoll(3, 4)));
+        check(cardEngine.completeTurn(cardPlayer) == 0 && !cardPlayer.isJailed(),
+                "Strategy A must resolve the destination card after leaving jail");
+        checkFinalLanding(cardBoard, 0, 1);
+        check(cardBoard.getCommunityChestDeck().getDiscardCount() == 1,
+                "Destination card must be processed and discarded");
     }
 
     private static void check(boolean condition, String message) {
@@ -357,12 +436,90 @@ public final class MonopolyVerification {
         }
     }
 
+    private static void verifyStrategyB() {
+        MonopolyBoard board = new MonopolyBoard();
+        Player player = new Player("strategy-b-fourth-turn");
+        player.sendToJail();
+        ScriptedTurnEngine engine = new ScriptedTurnEngine(
+                board, JailStrategy.B,
+                List.of(new DiceRoll(1, 2), new DiceRoll(2, 3),
+                        new DiceRoll(3, 4), new DiceRoll(1, 2)));
+        for (int attempt = 1; attempt <= 3; attempt++) {
+            check(engine.completeTurn(player) == 10 && player.isJailed(),
+                    "Strategy B must remain jailed after failed attempt " + attempt);
+            check(player.getJailAttempts() == attempt && engine.getRollCount() == attempt,
+                    "Strategy B must make exactly one attempt per jail turn");
+            checkFinalLanding(board, 10, attempt);
+        }
+        check(engine.completeTurn(player) == 13 && !player.isJailed(),
+                "Strategy B must exit and move on the fourth turn");
+        check(player.getJailAttempts() == 0 && engine.getRollCount() == 4,
+                "Fourth-turn exit must reset attempts and roll once");
+        check(board.getLandingCounts()[10] == 3 && board.getLandingCounts()[13] == 1
+                        && board.getTotalMoves() == 4,
+                "Strategy B must record all failed and successful turn landings");
+
+        for (int successAttempt = 1; successAttempt <= 3; successAttempt++) {
+            MonopolyBoard successBoard = new MonopolyBoard();
+            Player successPlayer = new Player("strategy-b-doubles");
+            successPlayer.sendToJail();
+            List<DiceRoll> rolls = new ArrayList<>();
+            for (int i = 1; i < successAttempt; i++) {
+                rolls.add(new DiceRoll(1, 2));
+            }
+            rolls.add(new DiceRoll(2, 2));
+            ScriptedTurnEngine successEngine = new ScriptedTurnEngine(
+                    successBoard, JailStrategy.B, rolls);
+            for (int i = 1; i < successAttempt; i++) {
+                successEngine.completeTurn(successPlayer);
+            }
+            check(successEngine.completeTurn(successPlayer) == 14 && !successPlayer.isJailed(),
+                    "Successful jail doubles must move by the attempt total");
+            check(successEngine.getRollCount() == successAttempt
+                            && successPlayer.getJailAttempts() == 0
+                            && successPlayer.getConsecutiveDoubles() == 0,
+                    "Jail doubles must reset jail state and not grant another roll");
+        }
+
+        MonopolyCard go = new MonopolyCard(
+                "TEST_GO", "Advance to Go", CardEffect.ADVANCE_TO, 200, 0);
+        MonopolyBoard destinationBoard = boardWithCards(go, go);
+        Player destinationPlayer = new Player("strategy-b-destination");
+        destinationPlayer.sendToJail();
+        ScriptedTurnEngine destinationEngine = new ScriptedTurnEngine(
+                destinationBoard, JailStrategy.B, List.of(new DiceRoll(6, 6)));
+        check(destinationEngine.completeTurn(destinationPlayer) == 0,
+                "Successful jail doubles must resolve the destination Chance card");
+        checkFinalLanding(destinationBoard, 0, 1);
+
+        MonopolyBoard cardBoard = new MonopolyBoard();
+        Player cardPlayer = new Player("strategy-b-card-first");
+        acquireJailFreeCard(cardBoard, cardPlayer, cardBoard.getChanceDeck(), "Chance");
+        cardPlayer.sendToJail();
+        ScriptedTurnEngine cardEngine = new ScriptedTurnEngine(
+                cardBoard, JailStrategy.B, List.of(new DiceRoll(1, 2)));
+        check(cardEngine.completeTurn(cardPlayer) == 13 && !cardPlayer.isJailed()
+                        && cardPlayer.getJailAttempts() == 0,
+                "Strategy B must use a held card before attempting doubles");
+        check(cardPlayer.getGetOutOfJailFreeCards().isEmpty()
+                        && cardBoard.getChanceDeck().getDiscardCount() == 16,
+                "Strategy B must return the used card to its deck");
+        checkFinalLanding(cardBoard, 13, 1);
+        cardPlayer.sendToJail();
+        check(cardPlayer.getJailAttempts() == 0, "New jail entry must reset attempt history");
+    }
+
     private static final class ScriptedTurnEngine extends MonopolyTurnEngine {
         private final List<DiceRoll> rolls;
         private int rollCount;
 
         private ScriptedTurnEngine(MonopolyBoard board, List<DiceRoll> rolls) {
-            super(board);
+            this(board, JailStrategy.A, rolls);
+        }
+
+        private ScriptedTurnEngine(
+                MonopolyBoard board, JailStrategy strategy, List<DiceRoll> rolls) {
+            super(board, strategy);
             this.rolls = rolls;
         }
 
