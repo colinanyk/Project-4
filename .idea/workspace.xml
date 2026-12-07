@@ -4,13 +4,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="fa663c93-5fb0-4fd8-bd55-573643a7482d" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/docs/VERIFICATION.md" beforeDir="false" afterPath="$PROJECT_DIR$/docs/VERIFICATION.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/Monolopy/MonopolyTurnEngine.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Monolopy/MonopolyTurnEngine.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/Monolopy/Player.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Monolopy/Player.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/test/Monolopy/MonopolyVerification.java" beforeDir="false" afterPath="$PROJECT_DIR$/test/Monolopy/MonopolyVerification.java" afterDir="false" />
-    </list>
+    <list default="true" id="fa663c93-5fb0-4fd8-bd55-573643a7482d" name="Changes" comment="" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -32,6 +26,10 @@
             <RecentBranchesForRepo>
               <option name="branches">
                 <list>
+                  <RecentBranch>
+                    <option name="branchName" value="develop" />
+                    <option name="lastUsedInstant" value="1796614432" />
+                  </RecentBranch>
                   <RecentBranch>
                     <option name="branchName" value="phase-3" />
                     <option name="lastUsedInstant" value="1796613712" />
@@ -150,7 +148,7 @@
     "RunOnceActivity.git.unshallow": "true",
     "RunOnceActivity.typescript.service.memoryLimit.init": "true",
     "copilot.chat.legacySessionMetadata.migrated": "true",
-    "git-widget-placeholder": "phase-3",
+    "git-widget-placeholder": "develop",
     "kotlin-language-version-configured": "true",
     "last_opened_file_path": "/Users/colin.nykanen/Documents/school/cs_2430/Project-4",
     "node.js.detected.package.eslint": "true",
