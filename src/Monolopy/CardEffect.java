@@ -1,0 +1,15 @@
+package Monolopy;
+
+public enum CardEffect {
+    ADVANCE_TO,
+    ADVANCE_TO_NEAREST_RAILROAD,
+    ADVANCE_TO_NEAREST_UTILITY,
+    MOVE_BACK,
+    GO_TO_JAIL,
+    GET_OUT_OF_JAIL_FREE,
+    COLLECT,
+    PAY,
+    COLLECT_FROM_EACH_PLAYER,
+    PAY_EACH_PLAYER,
+    REPAIRS
+}

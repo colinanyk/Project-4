@@ -4,7 +4,13 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="fa663c93-5fb0-4fd8-bd55-573643a7482d" name="Changes" comment="" />
+    <list default="true" id="fa663c93-5fb0-4fd8-bd55-573643a7482d" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/.idea/vcs.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/vcs.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Monopoly.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Project-4.iml" beforeDir="false" afterPath="$PROJECT_DIR$/Project-4.iml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -43,10 +49,69 @@
       </RecentBranches>
     </option>
   </component>
-  <component name="ProjectColorInfo"><![CDATA[{
-  "associatedIndex": 7,
-  "fromUser": false
-}]]></component>
+  <component name="NextEditCompletionFeaturesState">
+    <decayedCancelled>
+      <entry key="MS100" value="1.020474896935287" />
+      <entry key="MS500" value="1.4594564417395248" />
+      <entry key="S2" value="1.823305631828181" />
+      <entry key="S5" value="1.9251761624976567" />
+      <entry key="S10" value="1.9618607812452158" />
+      <entry key="S30" value="1.987121790751206" />
+      <entry key="S60" value="1.9935400297679031" />
+      <entry key="M2" value="1.9967647815647898" />
+      <entry key="M5" value="1.9987046544575902" />
+      <entry key="M10" value="1.9993521173528328" />
+      <entry key="M15" value="1.9995680315826845" />
+      <entry key="M30" value="1.999783992461714" />
+      <entry key="H1" value="1.9998919903978198" />
+      <entry key="H2" value="1.999945993740572" />
+      <entry key="H4" value="1.9999729965056914" />
+      <entry key="D1" value="1.9999954993669764" />
+      <entry key="W1" value="1.999999357051185" />
+    </decayedCancelled>
+    <decayedSelected>
+      <entry key="MS100" value="0.0" />
+      <entry key="MS500" value="0.0" />
+      <entry key="S2" value="0.0" />
+      <entry key="S5" value="0.0" />
+      <entry key="S10" value="0.0" />
+      <entry key="S30" value="0.0" />
+      <entry key="S60" value="0.0" />
+      <entry key="M2" value="0.0" />
+      <entry key="M5" value="0.0" />
+      <entry key="M10" value="0.0" />
+      <entry key="M15" value="0.0" />
+      <entry key="M30" value="0.0" />
+      <entry key="H1" value="0.0" />
+      <entry key="H2" value="0.0" />
+      <entry key="H4" value="0.0" />
+      <entry key="D1" value="0.0" />
+      <entry key="W1" value="0.0" />
+    </decayedSelected>
+    <decayedShown>
+      <entry key="MS100" value="0.05818421318228954" />
+      <entry key="MS500" value="0.905693444549348" />
+      <entry key="S2" value="1.6325765252344167" />
+      <entry key="S5" value="1.8432915505844605" />
+      <entry key="S10" value="1.9199198382610765" />
+      <entry key="S30" value="1.9729130046023455" />
+      <entry key="S60" value="1.9864066579059427" />
+      <entry key="M2" value="1.9931908190575494" />
+      <entry key="M5" value="1.9972733189791667" />
+      <entry key="M10" value="1.9986361575255676" />
+      <entry key="M15" value="1.99909066009735" />
+      <entry key="M30" value="1.99954527424579" />
+      <entry key="H1" value="1.999772623170354" />
+      <entry key="H2" value="1.9998863080968143" />
+      <entry key="H4" value="1.999943153176288" />
+      <entry key="D1" value="1.999990525408251" />
+      <entry key="W1" value="1.9999986464839266" />
+    </decayedShown>
+  </component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 7,
+  &quot;fromUser&quot;: false
+}</component>
   <component name="ProjectId" id="3MoBOamjYgqHYMveXPasWH82s7u" />
   <component name="ProjectSessionTemplates">
     <option name="panelTemplate">
@@ -70,23 +135,23 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "ModuleVcsDetector.initialDetectionPerformed": "true",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "RunOnceActivity.git.unshallow": "true",
-    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
-    "copilot.chat.legacySessionMetadata.migrated": "true",
-    "git-widget-placeholder": "board-design",
-    "kotlin-language-version-configured": "true",
-    "last_opened_file_path": "/Users/colin.nykanen/Documents/school/cs_2430/Project-4",
-    "node.js.detected.package.eslint": "true",
-    "node.js.detected.package.tslint": "true",
-    "node.js.selected.package.eslint": "(autodetect)",
-    "node.js.selected.package.tslint": "(autodetect)",
-    "nodejs_package_manager_path": "npm"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
+    &quot;copilot.chat.legacySessionMetadata.migrated&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;develop&quot;,
+    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
+    &quot;last_opened_file_path&quot;: &quot;/Users/colin.nykanen/Documents/school/cs_2430/Project-4&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;
   }
-}]]></component>
+}</component>
   <component name="SharedIndexes">
     <attachedChunks>
       <set>
