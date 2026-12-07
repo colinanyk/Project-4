@@ -1,6 +1,7 @@
 package Monolopy;
 
 import java.util.concurrent.ThreadLocalRandom;
+import java.util.Random;
 
 public class DiceRoll {
     private final int die1;
@@ -19,6 +20,10 @@ public class DiceRoll {
         }
         this.die1 = die1;
         this.die2 = die2;
+    }
+
+    public DiceRoll(Random random) {
+        this(random.nextInt(6) + 1, random.nextInt(6) + 1);
     }
 
     public int getTotal() {

@@ -4,6 +4,8 @@ import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
+import java.io.OutputStream;
+import java.io.PrintStream;
 
 public final class MonopolyVerification {
     private MonopolyVerification() {}
@@ -21,6 +23,7 @@ public final class MonopolyVerification {
         verifyGetOutOfJailFreeTracking();
         verifyStrategyA();
         verifyStrategyB();
+        verifySimulationRunner();
         System.out.println("All Monopoly verification checks passed.");
     }
 
@@ -428,6 +431,42 @@ public final class MonopolyVerification {
         checkFinalLanding(cardBoard, 0, 1);
         check(cardBoard.getCommunityChestDeck().getDiscardCount() == 1,
                 "Destination card must be processed and discarded");
+    }
+
+    private static void verifySimulationRunner() {
+        SimulationRunner runner = new SimulationRunner();
+        expectIllegalArgument(() -> runner.run(null, 1000, 1, 42L),
+                "Runner must reject missing strategy");
+        expectIllegalArgument(() -> runner.run(JailStrategy.A, 0, 1, 42L),
+                "Runner must reject zero turns");
+        expectIllegalArgument(() -> runner.run(JailStrategy.A, 1000, 0, 42L),
+                "Runner must reject zero runs");
+        try (PrintStream quiet = new PrintStream(OutputStream.nullOutputStream())) {
+            for (JailStrategy strategy : JailStrategy.values()) {
+                List<SimulationResult> results = runner.run(strategy, 1000, 3, 42L);
+                check(results.equals(runner.run(strategy, 1000, 3, 42L)),
+                        "Same seed and configuration must reproduce every result");
+                check(results.size() == 3, "Runner must execute the configured run count");
+                Set<Long> seeds = new HashSet<>();
+                for (SimulationResult result : results) {
+                    check(seeds.add(result.seed()), "Independent runs must use separate seeds");
+                    check(result.equals(runner.runSingle(strategy, 1000,
+                                    result.runNumber(), result.seed(), quiet)),
+                            "Each batch run must match a fresh standalone simulation");
+                }
+                for (int turns : new int[] {1000, 10000, 100000, 1000000}) {
+                    SimulationResult result = runner.run(strategy, turns, 1, 42L).get(0);
+                    check(result.strategy() == strategy && result.turns() == turns
+                                    && result.landingCounts().size() == 40
+                                    && result.landingCounts().stream()
+                                            .mapToInt(Integer::intValue).sum() == turns,
+                            "Runner must support every required turn count and collect 40 counters");
+                }
+            }
+        }
+        check(runner.run(JailStrategy.A, 10, 1, null).size() == 1,
+                "Runner must allow an omitted seed");
+        System.out.println("PASS: runner configuration, independent runs, seeds, and all four turn counts for both strategies.");
     }
 
     private static void check(boolean condition, String message) {

@@ -1,6 +1,7 @@
 package Monolopy;
 
 import java.util.List;
+import java.util.Random;
 
 public class ChanceDeck extends CardDeck {
     private static final List<MonopolyCard> CARDS = List.of(
@@ -32,6 +33,10 @@ public class ChanceDeck extends CardDeck {
 
     public ChanceDeck() {
         super(CARDS);
+    }
+
+    public ChanceDeck(Random random) {
+        super(CARDS, random);
     }
 
     private static MonopolyCard card(

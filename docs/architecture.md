@@ -126,35 +126,27 @@ turn, including failed jail attempts.
 
 ## Simulation Runner and Data Output
 
-`SimulationRunner` creates all dependencies in this order:
+`SimulationRunner.run(strategy, turns, runs, seed)` returns an immutable list of
+`SimulationResult` records containing strategy, run number, turn count, run seed,
+and 40 landing counts. The optional batch seed generates a distinct random seed
+for each independent run. `runSingle` replays a recorded run seed directly.
+
+For each run, it creates dependencies in this order:
 
 ```text
-1. Configure the number of turns and random seed.
-2. Create MonopolyBoard and its decks.
-3. Create the player state.
-4. Create JailStrategy.
-5. Create MonopolyTurnEngine.
-6. Run the turn loop.
-7. Build and print the report.
+1. Create a fresh Random from the run seed.
+2. Create MonopolyBoard and shuffled decks with that random source.
+3. Create fresh player state at Go.
+4. Create MonopolyTurnEngine with the selected strategy and random source.
+5. Run the configured number of complete turns.
+6. Verify count totals and collect an immutable result.
 ```
 
-For each turn, the runner calls `completeTurn(player)` and records:
-
-- turn number;
-- dice result;
-- starting position;
-- intermediate and final positions;
-- square or card effect;
-- jail status;
-- final position or Jail state.
-
-The default console report includes:
-
-- board initialization summary;
-- per-turn movement events;
-- landing counts for all 40 positions;
-- total moves;
-- Chance and Community Chest deck status.
+Dice, initial deck shuffles, and later reshuffles all use the same per-run random
+source, so replay does not depend on previous runs. Batch traces are suppressed
+through an engine output stream rather than changing global standard output.
+The runner CLI prints CSV rows for all 40 square counts with run metadata.
+`Monopoly.main` retains the five-turn interactive-style console trace.
 
 ## Data Flow
 

@@ -30,7 +30,38 @@ The compiled `.class` files are placed in the `out` directory.
 The configured project SDK and output directory are also available in
 `.idea/misc.xml`.
 
-## Output
+## Independent Simulations
+
+After compiling, select a strategy, turn count, independent run count, and
+optional seed:
+
+```bash
+java -cp out Monolopy.SimulationRunner A 1000 10 42
+java -cp out Monolopy.SimulationRunner B 1000000 10 42
+```
+
+Both strategies support 1,000, 10,000, 100,000, and 1,000,000 turns, as well as
+other positive counts. Output is CSV with strategy, run number, turns, run seed,
+square index, landing count, and percentage for all 40 squares per run.
+Every run starts with a fresh board, player, shuffled decks, and zero counters.
+The optional batch seed controls dice and all shuffles; repeating the same
+configuration reproduces results. Each result records its own seed for standalone
+replay with `SimulationRunner.runSingle`. The batch runner suppresses per-turn
+traces without changing the console prototype's output.
+
+## Results Summary
+
+After generating both strategy datasets, run
+`java -cp out Monolopy.ResultsSummary` to save [data/SUMMARY.md](data/SUMMARY.md)
+and [data/summary.csv](data/summary.csv). The summary includes average percentages
+across ten runs, top five squares for each strategy and size, and all-square
+Strategy A/B comparison tables. Pass a data-directory argument to summarize
+datasets stored elsewhere.
+
+The million-turn comparison, recurring high-frequency squares, and anomaly
+review are documented in [docs/STRATEGY_COMPARISON.md](docs/STRATEGY_COMPARISON.md).
+
+## Prototype Output
 
 The program prints the initialized board, the first ten squares, five simulated
 turns, landing statistics, remaining card deck status, and the final move count.

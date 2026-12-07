@@ -2,6 +2,7 @@ package Monolopy;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Random;
 
 public class MonopolyBoard {
     private record BoardSpace(String name, SquareType type) {}
@@ -50,11 +51,17 @@ public class MonopolyBoard {
     };
 
     private final List<Square> squares = new ArrayList<>();
-    private final ChanceDeck chanceDeck = new ChanceDeck();
-    private final CommunityChestDeck communityChestDeck = new CommunityChestDeck();
+    private final ChanceDeck chanceDeck;
+    private final CommunityChestDeck communityChestDeck;
     private int totalMoves;
 
     public MonopolyBoard() {
+        this(new Random());
+    }
+
+    public MonopolyBoard(Random random) {
+        chanceDeck = new ChanceDeck(random);
+        communityChestDeck = new CommunityChestDeck(random);
         if (BOARD_SPACES.length != 40) {
             throw new IllegalStateException("The Monopoly board must have 40 squares");
         }

@@ -1,25 +1,38 @@
 package Monolopy;
 
+import java.io.PrintStream;
+import java.util.Objects;
+import java.util.Random;
+
 public class MonopolyTurnEngine {
     private static final int BOARD_SIZE = 40;
 
     private final MonopolyBoard board;
     private final JailStrategy jailStrategy;
+    private final Random random;
+    private final PrintStream output;
 
     public MonopolyTurnEngine(MonopolyBoard board) {
         this(board, JailStrategy.A);
     }
 
     public MonopolyTurnEngine(MonopolyBoard board, JailStrategy jailStrategy) {
+        this(board, jailStrategy, new Random(), System.out);
+    }
+
+    public MonopolyTurnEngine(
+            MonopolyBoard board, JailStrategy jailStrategy, Random random, PrintStream output) {
         if (jailStrategy == null) {
             throw new IllegalArgumentException("Jail strategy must not be null");
         }
         this.board = board;
         this.jailStrategy = jailStrategy;
+        this.random = Objects.requireNonNull(random, "Random source must not be null");
+        this.output = Objects.requireNonNull(output, "Output must not be null");
     }
 
     public DiceRoll rollDice() {
-        return new DiceRoll();
+        return new DiceRoll(random);
     }
 
     public int movePlayer(Player player, int steps) {
@@ -55,7 +68,7 @@ public class MonopolyTurnEngine {
 
     void processCard(
             MonopolyCard card, Player player, CardDeck deck, String deckName) {
-        System.out.println("  " + player.getName() + " drew " + deckName + ": "
+        output.println("  " + player.getName() + " drew " + deckName + ": "
                 + card.description());
 
         switch (card.effect()) {
@@ -97,16 +110,16 @@ public class MonopolyTurnEngine {
 
     public int completeTurn(Player player) {
         player.resetTurn();
-        System.out.println("\n--- " + player.getName() + "'s Turn ---");
+        output.println("\n--- " + player.getName() + "'s Turn ---");
 
         DiceRoll jailExitRoll = null;
         if (player.isJailed()) {
             if (player.useGetOutOfJailFreeCard()) {
-                System.out.println("  " + player.getName() + " used a Get Out of Jail Free card.");
+                output.println("  " + player.getName() + " used a Get Out of Jail Free card.");
             } else if (jailStrategy == JailStrategy.B && player.getJailAttempts() < 3) {
                 DiceRoll attempt = rollDice();
                 player.recordJailAttempt();
-                System.out.println("  Jail attempt " + player.getJailAttempts() + ": " + attempt);
+                output.println("  Jail attempt " + player.getJailAttempts() + ": " + attempt);
                 if (!attempt.isDoubles()) {
                     return finishTurn(player);
                 }
@@ -114,7 +127,7 @@ public class MonopolyTurnEngine {
                 jailExitRoll = attempt;
             } else {
                 player.leaveJail();
-                System.out.println("  " + player.getName() + " pays $50 and leaves Jail.");
+                output.println("  " + player.getName() + " pays $50 and leaves Jail.");
             }
         }
 
@@ -122,13 +135,13 @@ public class MonopolyTurnEngine {
             boolean exitingOnDoubles = jailExitRoll != null;
             DiceRoll roll = exitingOnDoubles ? jailExitRoll : rollDice();
             jailExitRoll = null;
-            System.out.println("Rolled: " + roll);
+            output.println("Rolled: " + roll);
 
             if (roll.isDoubles() && !exitingOnDoubles) {
                 player.recordDoubles();
-                System.out.println("  Consecutive doubles: " + player.getConsecutiveDoubles());
+                output.println("  Consecutive doubles: " + player.getConsecutiveDoubles());
                 if (player.getConsecutiveDoubles() >= 3) {
-                    System.out.println("  " + player.getName()
+                    output.println("  " + player.getName()
                             + " rolled three doubles! Going to Jail!");
                     handleGoToJail(player);
                     return finishTurn(player);
@@ -139,7 +152,7 @@ public class MonopolyTurnEngine {
 
             int finalPosition = movePlayer(player, roll.getTotal());
             Square square = board.getSquare(finalPosition);
-            System.out.println("  Moved " + roll.getTotal()
+            output.println("  Moved " + roll.getTotal()
                     + " spaces. Now at position " + finalPosition + ": "
                     + (square != null ? square.getName() : "Unknown"));
 
@@ -147,7 +160,7 @@ public class MonopolyTurnEngine {
             handleSquare(player, finalPosition);
 
             if (player.wasSentToJailThisTurn()) {
-                System.out.println("  " + player.getName() + " is in Jail!");
+                output.println("  " + player.getName() + " is in Jail!");
                 return finishTurn(player);
             }
             if (!roll.isDoubles() || exitingOnDoubles) {
