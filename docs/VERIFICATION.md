@@ -17,6 +17,7 @@ result, pass/fail, and any defect or evidence in the verification record.
 
 | ID | Scenario / setup | Expected outcome |
 |---|---|---|
+| 2026-12-06 | Extra-credit comparison chart | Passed; 80 plotted averages verified against 20 million-turn datasets, valid SVG with 40 bars per strategy on a shared scale; embedded in `STRATEGY_COMPARISON.md` |
 | BOARD-01 | Inspect all board squares against a standard U.S. board reference, clockwise from Go. | Exactly 40 squares with indexes 0–39, matching names and explicit types; corners at 0, 10, 20, 30. |
 | MOVE-01 | Start at 0; roll `(1, 2)`. | Move to 3; turn ends; only square 3 receives one landing. |
 | MOVE-02 | Inspect dice totals for `(1, 1)` and `(6, 6)`; inspect 1,000 random rolls. | Each die is 1–6; totals are 2–12 and equal the sum; equal dice report doubles. |

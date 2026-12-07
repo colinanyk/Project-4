@@ -9,6 +9,19 @@ measure final position per turn, not every intermediate landing.
 
 ## One Million Turns
 
+### Extra Credit: Comparison Bar Chart
+
+![Grouped bar chart comparing both strategies across all 40 squares](../data/million-turn-comparison.svg)
+
+The chart compares the ten-run average percentages for all 40 squares on one
+shared, zero-based scale. Blue represents Strategy A and orange represents
+Strategy B. Exact values are available in the SVG bar tooltips and the summary
+tables. Source: this project's generated million-turn datasets; no external
+published distribution is used, so no external citation is required.
+
+Regenerate with `python3 scripts/generate_chart.py`. The script verifies every
+plotted average against the ten raw runs before writing the SVG.
+
 Each strategy contributes 10,000,000 completed turns to these averages.
 Differences below are B minus A in percentage points.
 

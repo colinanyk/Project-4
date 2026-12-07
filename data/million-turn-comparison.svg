@@ -1,0 +1,232 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="1660" viewBox="0 0 1100 1660" role="img" aria-labelledby="title description">
+<title id="title">Million-turn Monopoly landing percentages</title>
+<desc id="description">Grouped horizontal bars for all 40 squares. Blue is Strategy A; orange is Strategy B. Each bar is the average of ten independent million-turn runs.</desc>
+<rect width="1100" height="1660" fill="white"/>
+<g font-family="Arial, sans-serif" fill="#111827">
+<text x="30" y="35" font-size="24">Monopoly: one-million-turn landing percentages</text>
+<text x="30" y="62" font-size="15">Mean of 10 independent runs per strategy; one final position counted per turn</text>
+<rect x="30" y="80" width="16" height="12" fill="#2563eb"/>
+<text x="54" y="91" font-size="14">Strategy A</text>
+<rect x="215" y="80" width="16" height="12" fill="#ea580c"/>
+<text x="239" y="91" font-size="14">Strategy B</text>
+<line x1="260" y1="110" x2="260" y2="1565" stroke="#e5e7eb"/>
+<text x="260" y="115" text-anchor="middle" font-size="12">0%</text>
+<line x1="360" y1="110" x2="360" y2="1565" stroke="#e5e7eb"/>
+<text x="360" y="115" text-anchor="middle" font-size="12">2%</text>
+<line x1="460" y1="110" x2="460" y2="1565" stroke="#e5e7eb"/>
+<text x="460" y="115" text-anchor="middle" font-size="12">4%</text>
+<line x1="560" y1="110" x2="560" y2="1565" stroke="#e5e7eb"/>
+<text x="560" y="115" text-anchor="middle" font-size="12">6%</text>
+<line x1="660" y1="110" x2="660" y2="1565" stroke="#e5e7eb"/>
+<text x="660" y="115" text-anchor="middle" font-size="12">8%</text>
+<line x1="760" y1="110" x2="760" y2="1565" stroke="#e5e7eb"/>
+<text x="760" y="115" text-anchor="middle" font-size="12">10%</text>
+<line x1="860" y1="110" x2="860" y2="1565" stroke="#e5e7eb"/>
+<text x="860" y="115" text-anchor="middle" font-size="12">12%</text>
+<line x1="960" y1="110" x2="960" y2="1565" stroke="#e5e7eb"/>
+<text x="960" y="115" text-anchor="middle" font-size="12">14%</text>
+<line x1="1060" y1="110" x2="1060" y2="1565" stroke="#e5e7eb"/>
+<text x="1060" y="115" text-anchor="middle" font-size="12">16%</text>
+<text x="250" y="142" text-anchor="end" font-size="12">0: Go</text>
+<rect x="260" y="125" width="157.162500" height="12" fill="#2563eb"><title>Strategy A, Go: 3.143250%</title></rect>
+<text x="421.162500" y="135" font-size="10">3.143%</text>
+<rect x="260" y="140" width="145.465500" height="12" fill="#ea580c"><title>Strategy B, Go: 2.909310%</title></rect>
+<text x="409.465500" y="150" font-size="10">2.909%</text>
+<text x="250" y="178" text-anchor="end" font-size="12">1: Mediterranean Avenue</text>
+<rect x="260" y="161" width="102.322000" height="12" fill="#2563eb"><title>Strategy A, Mediterranean Avenue: 2.046440%</title></rect>
+<text x="366.322000" y="171" font-size="10">2.046%</text>
+<rect x="260" y="176" width="94.923500" height="12" fill="#ea580c"><title>Strategy B, Mediterranean Avenue: 1.898470%</title></rect>
+<text x="358.923500" y="186" font-size="10">1.898%</text>
+<text x="250" y="214" text-anchor="end" font-size="12">2: Community Chest</text>
+<rect x="260" y="197" width="95.602000" height="12" fill="#2563eb"><title>Strategy A, Community Chest: 1.912040%</title></rect>
+<text x="359.602000" y="207" font-size="10">1.912%</text>
+<rect x="260" y="212" width="88.568000" height="12" fill="#ea580c"><title>Strategy B, Community Chest: 1.771360%</title></rect>
+<text x="352.568000" y="222" font-size="10">1.771%</text>
+<text x="250" y="250" text-anchor="end" font-size="12">3: Baltic Avenue</text>
+<rect x="260" y="233" width="105.294000" height="12" fill="#2563eb"><title>Strategy A, Baltic Avenue: 2.105880%</title></rect>
+<text x="369.294000" y="243" font-size="10">2.106%</text>
+<rect x="260" y="248" width="97.151500" height="12" fill="#ea580c"><title>Strategy B, Baltic Avenue: 1.943030%</title></rect>
+<text x="361.151500" y="258" font-size="10">1.943%</text>
+<text x="250" y="286" text-anchor="end" font-size="12">4: Income Tax</text>
+<rect x="260" y="269" width="115.367000" height="12" fill="#2563eb"><title>Strategy A, Income Tax: 2.307340%</title></rect>
+<text x="379.367000" y="279" font-size="10">2.307%</text>
+<rect x="260" y="284" width="106.901000" height="12" fill="#ea580c"><title>Strategy B, Income Tax: 2.138020%</title></rect>
+<text x="370.901000" y="294" font-size="10">2.138%</text>
+<text x="250" y="322" text-anchor="end" font-size="12">5: Reading Railroad</text>
+<rect x="260" y="305" width="146.057500" height="12" fill="#2563eb"><title>Strategy A, Reading Railroad: 2.921150%</title></rect>
+<text x="410.057500" y="315" font-size="10">2.921%</text>
+<rect x="260" y="320" width="136.092000" height="12" fill="#ea580c"><title>Strategy B, Reading Railroad: 2.721840%</title></rect>
+<text x="400.092000" y="330" font-size="10">2.722%</text>
+<text x="250" y="358" text-anchor="end" font-size="12">6: Oriental Avenue</text>
+<rect x="260" y="341" width="113.144500" height="12" fill="#2563eb"><title>Strategy A, Oriental Avenue: 2.262890%</title></rect>
+<text x="377.144500" y="351" font-size="10">2.263%</text>
+<rect x="260" y="356" width="105.341000" height="12" fill="#ea580c"><title>Strategy B, Oriental Avenue: 2.106820%</title></rect>
+<text x="369.341000" y="366" font-size="10">2.107%</text>
+<text x="250" y="394" text-anchor="end" font-size="12">7: Chance</text>
+<rect x="260" y="377" width="42.243000" height="12" fill="#2563eb"><title>Strategy A, Chance: 0.844860%</title></rect>
+<text x="306.243000" y="387" font-size="10">0.845%</text>
+<rect x="260" y="392" width="38.734500" height="12" fill="#ea580c"><title>Strategy B, Chance: 0.774690%</title></rect>
+<text x="302.734500" y="402" font-size="10">0.775%</text>
+<text x="250" y="430" text-anchor="end" font-size="12">8: Vermont Avenue</text>
+<rect x="260" y="413" width="117.330500" height="12" fill="#2563eb"><title>Strategy A, Vermont Avenue: 2.346610%</title></rect>
+<text x="381.330500" y="423" font-size="10">2.347%</text>
+<rect x="260" y="428" width="109.119000" height="12" fill="#ea580c"><title>Strategy B, Vermont Avenue: 2.182380%</title></rect>
+<text x="373.119000" y="438" font-size="10">2.182%</text>
+<text x="250" y="466" text-anchor="end" font-size="12">9: Connecticut Avenue</text>
+<rect x="260" y="449" width="115.718500" height="12" fill="#2563eb"><title>Strategy A, Connecticut Avenue: 2.314370%</title></rect>
+<text x="379.718500" y="459" font-size="10">2.314%</text>
+<rect x="260" y="464" width="107.380000" height="12" fill="#ea580c"><title>Strategy B, Connecticut Avenue: 2.147600%</title></rect>
+<text x="371.380000" y="474" font-size="10">2.148%</text>
+<text x="250" y="502" text-anchor="end" font-size="12">10: Jail / Just Visiting</text>
+<rect x="260" y="485" width="346.297500" height="12" fill="#2563eb"><title>Strategy A, Jail / Just Visiting: 6.925950%</title></rect>
+<text x="610.297500" y="495" font-size="10">6.926%</text>
+<rect x="260" y="500" width="678.627000" height="12" fill="#ea580c"><title>Strategy B, Jail / Just Visiting: 13.572540%</title></rect>
+<text x="942.627000" y="510" font-size="10">13.573%</text>
+<text x="250" y="538" text-anchor="end" font-size="12">11: St. Charles Place</text>
+<rect x="260" y="521" width="135.035000" height="12" fill="#2563eb"><title>Strategy A, St. Charles Place: 2.700700%</title></rect>
+<text x="399.035000" y="531" font-size="10">2.701%</text>
+<rect x="260" y="536" width="125.136500" height="12" fill="#ea580c"><title>Strategy B, St. Charles Place: 2.502730%</title></rect>
+<text x="389.136500" y="546" font-size="10">2.503%</text>
+<text x="250" y="574" text-anchor="end" font-size="12">12: Electric Company</text>
+<rect x="260" y="557" width="122.475500" height="12" fill="#2563eb"><title>Strategy A, Electric Company: 2.449510%</title></rect>
+<text x="386.475500" y="567" font-size="10">2.450%</text>
+<rect x="260" y="572" width="125.367000" height="12" fill="#ea580c"><title>Strategy B, Electric Company: 2.507340%</title></rect>
+<text x="389.367000" y="582" font-size="10">2.507%</text>
+<text x="250" y="610" text-anchor="end" font-size="12">13: States Avenue</text>
+<rect x="260" y="593" width="119.647000" height="12" fill="#2563eb"><title>Strategy A, States Avenue: 2.392940%</title></rect>
+<text x="383.647000" y="603" font-size="10">2.393%</text>
+<rect x="260" y="608" width="107.215500" height="12" fill="#ea580c"><title>Strategy B, States Avenue: 2.144310%</title></rect>
+<text x="371.215500" y="618" font-size="10">2.144%</text>
+<text x="250" y="646" text-anchor="end" font-size="12">14: Virginia Avenue</text>
+<rect x="260" y="629" width="117.454000" height="12" fill="#2563eb"><title>Strategy A, Virginia Avenue: 2.349080%</title></rect>
+<text x="381.454000" y="639" font-size="10">2.349%</text>
+<rect x="260" y="644" width="116.943500" height="12" fill="#ea580c"><title>Strategy B, Virginia Avenue: 2.338870%</title></rect>
+<text x="380.943500" y="654" font-size="10">2.339%</text>
+<text x="250" y="682" text-anchor="end" font-size="12">15: Pennsylvania Railroad</text>
+<rect x="260" y="665" width="149.043000" height="12" fill="#2563eb"><title>Strategy A, Pennsylvania Railroad: 2.980860%</title></rect>
+<text x="413.043000" y="675" font-size="10">2.981%</text>
+<rect x="260" y="680" width="130.749000" height="12" fill="#ea580c"><title>Strategy B, Pennsylvania Railroad: 2.614980%</title></rect>
+<text x="394.749000" y="690" font-size="10">2.615%</text>
+<text x="250" y="718" text-anchor="end" font-size="12">16: St. James Place</text>
+<rect x="260" y="701" width="136.288000" height="12" fill="#2563eb"><title>Strategy A, St. James Place: 2.725760%</title></rect>
+<text x="400.288000" y="711" font-size="10">2.726%</text>
+<rect x="260" y="716" width="129.996000" height="12" fill="#ea580c"><title>Strategy B, St. James Place: 2.599920%</title></rect>
+<text x="393.996000" y="726" font-size="10">2.600%</text>
+<text x="250" y="754" text-anchor="end" font-size="12">17: Community Chest</text>
+<rect x="260" y="737" width="134.092500" height="12" fill="#2563eb"><title>Strategy A, Community Chest: 2.681850%</title></rect>
+<text x="398.092500" y="747" font-size="10">2.682%</text>
+<rect x="260" y="752" width="114.966500" height="12" fill="#ea580c"><title>Strategy B, Community Chest: 2.299330%</title></rect>
+<text x="378.966500" y="762" font-size="10">2.299%</text>
+<text x="250" y="790" text-anchor="end" font-size="12">18: Tennessee Avenue</text>
+<rect x="260" y="773" width="143.629500" height="12" fill="#2563eb"><title>Strategy A, Tennessee Avenue: 2.872590%</title></rect>
+<text x="407.629500" y="783" font-size="10">2.873%</text>
+<rect x="260" y="788" width="138.322500" height="12" fill="#ea580c"><title>Strategy B, Tennessee Avenue: 2.766450%</title></rect>
+<text x="402.322500" y="798" font-size="10">2.766%</text>
+<text x="250" y="826" text-anchor="end" font-size="12">19: New York Avenue</text>
+<rect x="260" y="809" width="158.888500" height="12" fill="#2563eb"><title>Strategy A, New York Avenue: 3.177770%</title></rect>
+<text x="422.888500" y="819" font-size="10">3.178%</text>
+<rect x="260" y="824" width="141.356500" height="12" fill="#ea580c"><title>Strategy B, New York Avenue: 2.827130%</title></rect>
+<text x="405.356500" y="834" font-size="10">2.827%</text>
+<text x="250" y="862" text-anchor="end" font-size="12">20: Free Parking</text>
+<rect x="260" y="845" width="140.299000" height="12" fill="#2563eb"><title>Strategy A, Free Parking: 2.805980%</title></rect>
+<text x="404.299000" y="855" font-size="10">2.806%</text>
+<rect x="260" y="860" width="137.393500" height="12" fill="#ea580c"><title>Strategy B, Free Parking: 2.747870%</title></rect>
+<text x="401.393500" y="870" font-size="10">2.748%</text>
+<text x="250" y="898" text-anchor="end" font-size="12">21: Kentucky Avenue</text>
+<rect x="260" y="881" width="142.628000" height="12" fill="#2563eb"><title>Strategy A, Kentucky Avenue: 2.852560%</title></rect>
+<text x="406.628000" y="891" font-size="10">2.853%</text>
+<rect x="260" y="896" width="128.409000" height="12" fill="#ea580c"><title>Strategy B, Kentucky Avenue: 2.568180%</title></rect>
+<text x="392.409000" y="906" font-size="10">2.568%</text>
+<text x="250" y="934" text-anchor="end" font-size="12">22: Chance</text>
+<rect x="260" y="917" width="49.446500" height="12" fill="#2563eb"><title>Strategy A, Chance: 0.988930%</title></rect>
+<text x="313.446500" y="927" font-size="10">0.989%</text>
+<rect x="260" y="932" width="50.280500" height="12" fill="#ea580c"><title>Strategy B, Chance: 1.005610%</title></rect>
+<text x="314.280500" y="942" font-size="10">1.006%</text>
+<text x="250" y="970" text-anchor="end" font-size="12">23: Indiana Avenue</text>
+<rect x="260" y="953" width="135.653000" height="12" fill="#2563eb"><title>Strategy A, Indiana Avenue: 2.713060%</title></rect>
+<text x="399.653000" y="963" font-size="10">2.713%</text>
+<rect x="260" y="968" width="125.897500" height="12" fill="#ea580c"><title>Strategy B, Indiana Avenue: 2.517950%</title></rect>
+<text x="389.897500" y="978" font-size="10">2.518%</text>
+<text x="250" y="1006" text-anchor="end" font-size="12">24: Illinois Avenue</text>
+<rect x="260" y="989" width="160.906000" height="12" fill="#2563eb"><title>Strategy A, Illinois Avenue: 3.218120%</title></rect>
+<text x="424.906000" y="999" font-size="10">3.218%</text>
+<rect x="260" y="1004" width="146.795000" height="12" fill="#ea580c"><title>Strategy B, Illinois Avenue: 2.935900%</title></rect>
+<text x="410.795000" y="1014" font-size="10">2.936%</text>
+<text x="250" y="1042" text-anchor="end" font-size="12">25: B. &amp; O. Railroad</text>
+<rect x="260" y="1025" width="150.742500" height="12" fill="#2563eb"><title>Strategy A, B. &amp; O. Railroad: 3.014850%</title></rect>
+<text x="414.742500" y="1035" font-size="10">3.015%</text>
+<rect x="260" y="1040" width="140.934500" height="12" fill="#ea580c"><title>Strategy B, B. &amp; O. Railroad: 2.818690%</title></rect>
+<text x="404.934500" y="1050" font-size="10">2.819%</text>
+<text x="250" y="1078" text-anchor="end" font-size="12">26: Atlantic Avenue</text>
+<rect x="260" y="1061" width="135.701500" height="12" fill="#2563eb"><title>Strategy A, Atlantic Avenue: 2.714030%</title></rect>
+<text x="399.701500" y="1071" font-size="10">2.714%</text>
+<rect x="260" y="1076" width="124.576000" height="12" fill="#ea580c"><title>Strategy B, Atlantic Avenue: 2.491520%</title></rect>
+<text x="388.576000" y="1086" font-size="10">2.492%</text>
+<text x="250" y="1114" text-anchor="end" font-size="12">27: Ventnor Avenue</text>
+<rect x="260" y="1097" width="131.335000" height="12" fill="#2563eb"><title>Strategy A, Ventnor Avenue: 2.626700%</title></rect>
+<text x="395.335000" y="1107" font-size="10">2.627%</text>
+<rect x="260" y="1112" width="121.737000" height="12" fill="#ea580c"><title>Strategy B, Ventnor Avenue: 2.434740%</title></rect>
+<text x="385.737000" y="1122" font-size="10">2.435%</text>
+<text x="250" y="1150" text-anchor="end" font-size="12">28: Water Works</text>
+<rect x="260" y="1133" width="139.640000" height="12" fill="#2563eb"><title>Strategy A, Water Works: 2.792800%</title></rect>
+<text x="403.640000" y="1143" font-size="10">2.793%</text>
+<rect x="260" y="1148" width="129.345500" height="12" fill="#ea580c"><title>Strategy B, Water Works: 2.586910%</title></rect>
+<text x="393.345500" y="1158" font-size="10">2.587%</text>
+<text x="250" y="1186" text-anchor="end" font-size="12">29: Marvin Gardens</text>
+<rect x="260" y="1169" width="125.700500" height="12" fill="#2563eb"><title>Strategy A, Marvin Gardens: 2.514010%</title></rect>
+<text x="389.700500" y="1179" font-size="10">2.514%</text>
+<rect x="260" y="1184" width="116.778500" height="12" fill="#ea580c"><title>Strategy B, Marvin Gardens: 2.335570%</title></rect>
+<text x="380.778500" y="1194" font-size="10">2.336%</text>
+<text x="250" y="1222" text-anchor="end" font-size="12">30: Go To Jail</text>
+<rect x="260" y="1205" width="0.000000" height="12" fill="#2563eb"><title>Strategy A, Go To Jail: 0.000000%</title></rect>
+<text x="264.000000" y="1215" font-size="10">0.000%</text>
+<rect x="260" y="1220" width="0.000000" height="12" fill="#ea580c"><title>Strategy B, Go To Jail: 0.000000%</title></rect>
+<text x="264.000000" y="1230" font-size="10">0.000%</text>
+<text x="250" y="1258" text-anchor="end" font-size="12">31: Pacific Avenue</text>
+<rect x="260" y="1241" width="131.852000" height="12" fill="#2563eb"><title>Strategy A, Pacific Avenue: 2.637040%</title></rect>
+<text x="395.852000" y="1251" font-size="10">2.637%</text>
+<rect x="260" y="1256" width="122.131500" height="12" fill="#ea580c"><title>Strategy B, Pacific Avenue: 2.442630%</title></rect>
+<text x="386.131500" y="1266" font-size="10">2.443%</text>
+<text x="250" y="1294" text-anchor="end" font-size="12">32: North Carolina Avenue</text>
+<rect x="260" y="1277" width="135.065500" height="12" fill="#2563eb"><title>Strategy A, North Carolina Avenue: 2.701310%</title></rect>
+<text x="399.065500" y="1287" font-size="10">2.701%</text>
+<rect x="260" y="1292" width="125.024500" height="12" fill="#ea580c"><title>Strategy B, North Carolina Avenue: 2.500490%</title></rect>
+<text x="389.024500" y="1302" font-size="10">2.500%</text>
+<text x="250" y="1330" text-anchor="end" font-size="12">33: Community Chest</text>
+<rect x="260" y="1313" width="115.633500" height="12" fill="#2563eb"><title>Strategy A, Community Chest: 2.312670%</title></rect>
+<text x="379.633500" y="1323" font-size="10">2.313%</text>
+<rect x="260" y="1328" width="107.224000" height="12" fill="#ea580c"><title>Strategy B, Community Chest: 2.144480%</title></rect>
+<text x="371.224000" y="1338" font-size="10">2.144%</text>
+<text x="250" y="1366" text-anchor="end" font-size="12">34: Pennsylvania Avenue</text>
+<rect x="260" y="1349" width="128.642500" height="12" fill="#2563eb"><title>Strategy A, Pennsylvania Avenue: 2.572850%</title></rect>
+<text x="392.642500" y="1359" font-size="10">2.573%</text>
+<rect x="260" y="1364" width="119.078000" height="12" fill="#ea580c"><title>Strategy B, Pennsylvania Avenue: 2.381560%</title></rect>
+<text x="383.078000" y="1374" font-size="10">2.382%</text>
+<text x="250" y="1402" text-anchor="end" font-size="12">35: Short Line</text>
+<rect x="260" y="1385" width="118.644500" height="12" fill="#2563eb"><title>Strategy A, Short Line: 2.372890%</title></rect>
+<text x="382.644500" y="1395" font-size="10">2.373%</text>
+<rect x="260" y="1400" width="109.351500" height="12" fill="#ea580c"><title>Strategy B, Short Line: 2.187030%</title></rect>
+<text x="373.351500" y="1410" font-size="10">2.187%</text>
+<text x="250" y="1438" text-anchor="end" font-size="12">36: Chance</text>
+<rect x="260" y="1421" width="42.711000" height="12" fill="#2563eb"><title>Strategy A, Chance: 0.854220%</title></rect>
+<text x="306.711000" y="1431" font-size="10">0.854%</text>
+<rect x="260" y="1436" width="39.403500" height="12" fill="#ea580c"><title>Strategy B, Chance: 0.788070%</title></rect>
+<text x="303.403500" y="1446" font-size="10">0.788%</text>
+<text x="250" y="1474" text-anchor="end" font-size="12">37: Park Place</text>
+<rect x="260" y="1457" width="104.330000" height="12" fill="#2563eb"><title>Strategy A, Park Place: 2.086600%</title></rect>
+<text x="368.330000" y="1467" font-size="10">2.087%</text>
+<rect x="260" y="1472" width="96.824000" height="12" fill="#ea580c"><title>Strategy B, Park Place: 1.936480%</title></rect>
+<text x="360.824000" y="1482" font-size="10">1.936%</text>
+<text x="250" y="1510" text-anchor="end" font-size="12">38: Luxury Tax</text>
+<rect x="260" y="1493" width="111.021000" height="12" fill="#2563eb"><title>Strategy A, Luxury Tax: 2.220420%</title></rect>
+<text x="375.021000" y="1503" font-size="10">2.220%</text>
+<rect x="260" y="1508" width="102.169500" height="12" fill="#ea580c"><title>Strategy B, Luxury Tax: 2.043390%</title></rect>
+<text x="366.169500" y="1518" font-size="10">2.043%</text>
+<text x="250" y="1546" text-anchor="end" font-size="12">39: Boardwalk</text>
+<rect x="260" y="1529" width="126.956000" height="12" fill="#2563eb"><title>Strategy A, Boardwalk: 2.539120%</title></rect>
+<text x="390.956000" y="1539" font-size="10">2.539%</text>
+<rect x="260" y="1544" width="118.290500" height="12" fill="#ea580c"><title>Strategy B, Boardwalk: 2.365810%</title></rect>
+<text x="382.290500" y="1554" font-size="10">2.366%</text>
+<text x="30" y="1600" font-size="13">Source: project-generated datasets, data/strategy-a and data/strategy-b; averages in data/summary.csv.</text>
+<text x="30" y="1625" font-size="13">Jail includes Just Visiting and jailed turns. Go To Jail is zero because its effect resolves before counting.</text>
+</g></svg>
