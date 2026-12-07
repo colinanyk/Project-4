@@ -18,12 +18,16 @@ public final class MonopolyVerification {
         verifyCommunityChestMovement();
         verifyJailEntry();
         verifyCompleteTurn();
+        verifyMovementAndSquareResolution();
         verifyDeck(new ChanceDeck());
         verifyDeck(new CommunityChestDeck());
         verifyGetOutOfJailFreeTracking();
         verifyStrategyA();
         verifyStrategyB();
         verifySimulationRunner();
+        verifyResetAndIndependentRuns();
+        verifyRepeatedDeckExhaustion();
+        verifySimulationProgress();
         System.out.println("All Monopoly verification checks passed.");
     }
 
@@ -266,6 +270,66 @@ public final class MonopolyVerification {
         checkFinalLanding(stationaryBoard, 5, 1);
     }
 
+    private static void verifyMovementAndSquareResolution() {
+        for (int[] movement : new int[][] {{0, 3}, {38, 1}, {17, 20}, {1, 4},
+                {35, 38}, {2, 5}, {9, 12}, {36, 39}}) {
+            MonopolyBoard board = new MonopolyBoard();
+            Player player = new Player("movement-and-passive-square");
+            player.moveTo(movement[0]);
+            ScriptedTurnEngine engine = new ScriptedTurnEngine(
+                    board, List.of(new DiceRoll(1, 2)));
+            check(engine.completeTurn(player) == movement[1] && !player.isJailed(),
+                    "Normal movement or passive square changed the expected destination");
+            checkFinalLanding(board, movement[1], 1);
+        }
+
+        ChanceDeck chanceDeck = new ChanceDeck();
+        CommunityChestDeck chestDeck = new CommunityChestDeck();
+        for (int i = 0; i < 16; i++) {
+            MonopolyCard chance = chanceDeck.draw();
+            MonopolyCard chest = chestDeck.draw();
+            verifyCardTurn(chance, true, 7);
+            verifyCardTurn(chest, false, 17);
+            if (chance.effect() == CardEffect.ADVANCE_TO_NEAREST_RAILROAD
+                    || chance.effect() == CardEffect.ADVANCE_TO_NEAREST_UTILITY) {
+                verifyCardTurn(chance, true, 22);
+                verifyCardTurn(chance, true, 36);
+            }
+        }
+        System.out.println("PASS: regular movement, wraparound, passive squares, and all 32 card effects.");
+    }
+
+    private static void verifyCardTurn(MonopolyCard card, boolean chance, int origin) {
+        int expected = switch (card.effect()) {
+            case ADVANCE_TO -> card.destination();
+            case MOVE_BACK -> Math.floorMod(origin - card.amount(), 40);
+            case GO_TO_JAIL -> Player.JAIL_POSITION;
+            case ADVANCE_TO_NEAREST_RAILROAD -> switch (origin) {
+                case 7 -> 15;
+                case 22 -> 25;
+                case 36 -> 5;
+                default -> throw new AssertionError("Unexpected card origin");
+            };
+            case ADVANCE_TO_NEAREST_UTILITY -> origin == 22 ? 28 : 12;
+            default -> origin;
+        };
+        MonopolyBoard board = boardWithCards(card, card);
+        Player player = new Player(card.id() + "-resolution");
+        player.moveTo(origin - 3);
+        ScriptedTurnEngine engine = new ScriptedTurnEngine(
+                board, List.of(new DiceRoll(1, 2)));
+        check(engine.completeTurn(player) == expected,
+                "Incorrect movement for " + card.id() + " from " + origin);
+        check(player.isJailed() == (card.effect() == CardEffect.GO_TO_JAIL),
+                "Incorrect jail status for " + card.id());
+        checkFinalLanding(board, expected, 1);
+        CardDeck deck = chance ? board.getChanceDeck() : board.getCommunityChestDeck();
+        check(deck.getDiscardCount() == (card.isGetOutOfJailFree() ? 0 : 1),
+                "Incorrect discard behavior for " + card.id());
+        check(player.getGetOutOfJailFreeCards().size() == (card.isGetOutOfJailFree() ? 1 : 0),
+                "Incorrect held-card behavior for " + card.id());
+    }
+
     private static MonopolyBoard boardWithCards(MonopolyCard chance, MonopolyCard chest) {
         return new MonopolyBoard() {
             private final ChanceDeck chanceDeck = new ChanceDeck() {
@@ -475,6 +539,113 @@ public final class MonopolyVerification {
         }
     }
 
+    private static void verifyResetAndIndependentRuns() {
+        MonopolyBoard board = new MonopolyBoard();
+        Player player = new Player("reset-state");
+        acquireJailFreeCard(board, player, board.getChanceDeck(), "Chance");
+        player.sendToJail();
+        player.recordJailAttempt();
+        for (int index = 0; index < 40; index++) {
+            board.recordLanding(index);
+            board.recordLanding(index);
+            board.recordMove();
+        }
+        int[] snapshot = board.getLandingCounts();
+        snapshot[0] = 99;
+        check(board.getSquare(0).getLandingCount() == 2,
+                "Modifying a counter snapshot must not change board state");
+        for (int reset = 0; reset < 2; reset++) {
+            board.resetCounters();
+            for (int count : board.getLandingCounts()) {
+                check(count == 0, "Every square counter must reset to zero");
+            }
+            check(board.getTotalMoves() == 0, "Progress must reset to zero");
+        }
+        check(player.isJailed() && player.getJailAttempts() == 1
+                        && player.getGetOutOfJailFreeCards().size() == 1,
+                "Statistics reset must not alter player state");
+        check(board.getChanceDeck().getDiscardCount() == 15,
+                "Statistics reset must not alter decks");
+        board.recordLanding(39);
+        board.recordMove();
+        checkFinalLanding(board, 39, 1);
+
+        MonopolyBoard freshBoard = new MonopolyBoard();
+        Player freshPlayer = new Player("independent-run");
+        check(freshPlayer.getPosition() == 0 && !freshPlayer.isJailed()
+                        && !freshPlayer.wasSentToJailThisTurn()
+                        && freshPlayer.getJailAttempts() == 0
+                        && freshPlayer.getConsecutiveDoubles() == 0
+                        && freshPlayer.getGetOutOfJailFreeCards().isEmpty(),
+                "Independent run must start with fresh player state");
+        check(freshBoard.getTotalMoves() == 0
+                        && freshBoard.getChanceDeck().size() == 16
+                        && freshBoard.getCommunityChestDeck().size() == 16
+                        && freshBoard.getChanceDeck().getDiscardCount() == 0
+                        && freshBoard.getCommunityChestDeck().getDiscardCount() == 0,
+                "Independent run must have zero progress and fresh decks");
+        for (int count : freshBoard.getLandingCounts()) {
+            check(count == 0, "Independent run must have zero landing counts");
+        }
+    }
+
+    private static void verifyRepeatedDeckExhaustion() {
+        for (CardDeck deck : List.of(new ChanceDeck(), new CommunityChestDeck())) {
+            for (int cycle = 0; cycle < 20; cycle++) {
+                Set<String> ids = new HashSet<>();
+                List<MonopolyCard> drawn = new ArrayList<>();
+                for (int i = 0; i < 16; i++) {
+                    MonopolyCard card = deck.draw();
+                    check(card != null && ids.add(card.id()),
+                            "Each exhaustion cycle must draw 16 unique cards");
+                    drawn.add(card);
+                }
+                check(deck.draw() == null, "Exhausted deck without discards must return null");
+                for (MonopolyCard card : drawn) {
+                    deck.discard(card);
+                }
+                check(deck.size() + deck.getDiscardCount() == 16,
+                        "Repeated exhaustion must preserve the deck total");
+            }
+        }
+    }
+
+    private static void verifySimulationProgress() {
+        for (JailStrategy strategy : JailStrategy.values()) {
+            MonopolyBoard board = new MonopolyBoard();
+            Player player = new Player("progress-" + strategy);
+            List<DiceRoll> rolls = new ArrayList<>();
+            for (int i = 0; i < 1_000; i++) {
+                rolls.add(new DiceRoll(1, 2));
+            }
+            ScriptedTurnEngine engine = new ScriptedTurnEngine(board, strategy, rolls);
+            int consecutiveJailedTurns = 0;
+            for (int turn = 1; turn <= 1_000; turn++) {
+                int position = engine.completeTurn(player);
+                check(position >= 0 && position < 40 && position == player.getPosition(),
+                        "Every completed turn must return a valid player position");
+                consecutiveJailedTurns = player.isJailed() ? consecutiveJailedTurns + 1 : 0;
+                check(consecutiveJailedTurns <= (strategy == JailStrategy.A ? 1 : 4),
+                        "Player must not remain stuck in jail");
+                int total = 0;
+                for (int count : board.getLandingCounts()) {
+                    check(count >= 0, "Landing counters must remain nonnegative");
+                    total += count;
+                }
+                check(total == turn && board.getTotalMoves() == turn,
+                        "Every turn must advance progress and record exactly one final landing");
+                for (CardDeck deck : List.of(board.getChanceDeck(), board.getCommunityChestDeck())) {
+                    String prefix = deck instanceof ChanceDeck ? "CHANCE_" : "CHEST_";
+                    long held = player.getGetOutOfJailFreeCards().stream()
+                            .filter(card -> card.id().startsWith(prefix)).count();
+                    check(deck.size() + deck.getDiscardCount() + held == 16,
+                            "Simulation must preserve each deck's 16-card total");
+                }
+            }
+        }
+        System.out.println("PASS: resets, independent state, 20 exhaustion cycles per deck, and 1,000 turns per strategy.");
+    }
+
     private static void verifyStrategyB() {
         MonopolyBoard board = new MonopolyBoard();
         Player player = new Player("strategy-b-fourth-turn");
@@ -518,6 +689,14 @@ public final class MonopolyVerification {
                             && successPlayer.getJailAttempts() == 0
                             && successPlayer.getConsecutiveDoubles() == 0,
                     "Jail doubles must reset jail state and not grant another roll");
+            int[] counts = successBoard.getLandingCounts();
+            for (int index = 0; index < counts.length; index++) {
+                int expected = index == 10 ? successAttempt - 1 : index == 14 ? 1 : 0;
+                check(counts[index] == expected,
+                        "Successful jail doubles must count failed turns and final movement only");
+            }
+            check(successBoard.getTotalMoves() == successAttempt,
+                    "Jail doubles progress must match completed turns");
         }
 
         MonopolyCard go = new MonopolyCard(

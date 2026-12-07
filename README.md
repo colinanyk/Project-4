@@ -51,6 +51,16 @@ traces without changing the console prototype's output.
 
 ## Results Summary
 
+Generate all 80 dataset CSVs using Python 3 and JDK 21:
+
+```bash
+python3 scripts/generate_datasets.py --output /tmp/monopoly-datasets
+```
+
+Omit `--output` to use `data/`. Existing dataset files are preserved unless
+`--overwrite` is supplied. The script compiles Java in a temporary directory,
+uses the documented batch seeds, and validates counts and percentages.
+
 After generating both strategy datasets, run
 `java -cp out Monolopy.ResultsSummary` to save [data/SUMMARY.md](data/SUMMARY.md)
 and [data/summary.csv](data/summary.csv). The summary includes average percentages

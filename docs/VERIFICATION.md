@@ -17,10 +17,6 @@ result, pass/fail, and any defect or evidence in the verification record.
 
 | ID | Scenario / setup | Expected outcome |
 |---|---|---|
-| 2026-12-06 | Million-turn strategy comparison and anomaly review | Documented in `STRATEGY_COMPARISON.md`; 80 dataset shapes/totals, unique seeds/count vectors, recurring leaders, and jail differences reviewed; no observed integrity defect |
-| 2026-12-06 | Results summary generation and independent CSV verification | Passed; 320 averages recomputed from all 80 input datasets, eight percentage totals equal 100, and all rankings verified; saved in `data/SUMMARY.md` and `data/summary.csv` |
-| 2026-12-06 | Strategy B batch generation | Passed; 40 labeled CSV datasets saved in `data/strategy-b`, 40 squares per file, counts sum to turns and percentages sum to 100 |
-| 2026-12-06 | Strategy A batch generation | Passed; 40 labeled CSV datasets saved in `data/strategy-a`, 40 squares per file, counts sum to turns and percentages sum to 100 |
 | BOARD-01 | Inspect all board squares against a standard U.S. board reference, clockwise from Go. | Exactly 40 squares with indexes 0–39, matching names and explicit types; corners at 0, 10, 20, 30. |
 | MOVE-01 | Start at 0; roll `(1, 2)`. | Move to 3; turn ends; only square 3 receives one landing. |
 | MOVE-02 | Inspect dice totals for `(1, 1)` and `(6, 6)`; inspect 1,000 random rolls. | Each die is 1–6; totals are 2–12 and equal the sum; equal dice report doubles. |
@@ -113,6 +109,16 @@ The harness checks:
 - Runner configuration validation, optional seeds, three independent runs per
   strategy, seeded batch replay, standalone run replay, and all four required
   turn counts (1,000 through 1,000,000) for both strategies.
+- Deterministic regular movement and passive-square turns, every Chance and
+  Community Chest card, and nearest railroad/utility from all Chance origins.
+- Twenty exhaustion/reshuffle cycles per deck, repeated all-counter resets,
+  snapshot isolation, and independent board/player initialization.
+- 1,000 turns per jail strategy with fixed non-double rolls and randomized
+  decks; per-turn position, progress, landing totals, deck conservation, and
+  maximum consecutive jail-stay assertions.
+
+Detailed executed movement and square-resolution evidence is recorded in
+[test-results.md](test-results.md).
 
 Run the five-turn console simulation as an integration smoke test:
 
@@ -127,8 +133,15 @@ statistics, deck status, and a final total of five moves.
 
 | Date | Command/check | Result |
 |---|---|---|
+| 2026-12-06 | Million-turn strategy comparison and anomaly review | Documented in `STRATEGY_COMPARISON.md`; 80 dataset shapes/totals, unique seeds/count vectors, recurring leaders, and jail differences reviewed; no observed integrity defect |
+| 2026-12-06 | Results summary generation and independent CSV verification | Passed; 320 averages recomputed from all 80 input datasets, eight percentage totals equal 100, and all rankings verified; saved in `data/SUMMARY.md` and `data/summary.csv` |
+| 2026-12-06 | Strategy B batch generation | Passed; 40 labeled CSV datasets saved in `data/strategy-b`, 40 squares per file, counts sum to turns and percentages sum to 100 |
+| 2026-12-06 | Strategy A batch generation | Passed; 40 labeled CSV datasets saved in `data/strategy-a`, 40 squares per file, counts sum to turns and percentages sum to 100 |
+| 2026-12-06 | Jail-card and Strategy A/B verification, including per-attempt counter assertions | Passed; no failures or production fixes; detailed evidence in `test-results.md` |
 | 2026-12-06 | Simulation runner verification | Passed; both strategies at 1,000, 10,000, 100,000, and 1,000,000 turns; each result has 40 counters summing to its turn count; seeded batches and standalone replays match |
 | 2026-12-06 | `SimulationRunner B 1000 2 42` CLI smoke check | CSV header and per-run landing rows produced without turn traces |
+| 2026-12-06 | Edge-case and 2,000-turn integrity checks | Passed; no defects observed; scope and evidence in `test-results.md` |
+| 2026-12-06 | Expanded movement and square-resolution suite | Passed; all 32 cards, nearest destinations, special squares, doubles, jail, and final counts; see `test-results.md` |
 | 2026-12-06 | Verification harness compile and run (commands above) | Passed; both jail strategies, attempt timing, destination resolution, complete turns, jail-free card returns, and 16-card conservation |
 | 2026-12-06 | Five-turn simulation smoke test (command above) | Passed; output showed 40 squares and completed five turns |
 
