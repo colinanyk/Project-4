@@ -5,6 +5,8 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="fa663c93-5fb0-4fd8-bd55-573643a7482d" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/docs/STRATEGY_COMPARISON.md" beforeDir="false" afterPath="$PROJECT_DIR$/docs/STRATEGY_COMPARISON.md" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/docs/VERIFICATION.md" beforeDir="false" afterPath="$PROJECT_DIR$/docs/VERIFICATION.md" afterDir="false" />
     </list>
@@ -30,6 +32,14 @@
               <option name="branches">
                 <list>
                   <RecentBranch>
+                    <option name="branchName" value="phase-6" />
+                    <option name="lastUsedInstant" value="1796616572" />
+                  </RecentBranch>
+                  <RecentBranch>
+                    <option name="branchName" value="develop" />
+                    <option name="lastUsedInstant" value="1796616524" />
+                  </RecentBranch>
+                  <RecentBranch>
                     <option name="branchName" value="phase-7" />
                     <option name="lastUsedInstant" value="1796616167" />
                   </RecentBranch>
@@ -38,16 +48,8 @@
                     <option name="lastUsedInstant" value="1796614755" />
                   </RecentBranch>
                   <RecentBranch>
-                    <option name="branchName" value="develop" />
-                    <option name="lastUsedInstant" value="1796614432" />
-                  </RecentBranch>
-                  <RecentBranch>
                     <option name="branchName" value="phase-3" />
                     <option name="lastUsedInstant" value="1796613712" />
-                  </RecentBranch>
-                  <RecentBranch>
-                    <option name="branchName" value="phase-2" />
-                    <option name="lastUsedInstant" value="1796613520" />
                   </RecentBranch>
                 </list>
               </option>
@@ -151,7 +153,7 @@
     "RunOnceActivity.git.unshallow": "true",
     "RunOnceActivity.typescript.service.memoryLimit.init": "true",
     "copilot.chat.legacySessionMetadata.migrated": "true",
-    "git-widget-placeholder": "phase-7",
+    "git-widget-placeholder": "phase-6",
     "kotlin-language-version-configured": "true",
     "last_opened_file_path": "/Users/colin.nykanen/Documents/school/cs_2430/Project-4",
     "node.js.detected.package.eslint": "true",

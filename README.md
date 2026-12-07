@@ -70,6 +70,13 @@ datasets stored elsewhere.
 
 The million-turn comparison, recurring high-frequency squares, and anomaly
 review are documented in [docs/STRATEGY_COMPARISON.md](docs/STRATEGY_COMPARISON.md).
+The report methodology is in [docs/METHODOLOGY.md](docs/METHODOLOGY.md).
+The report's results, interpretation, and limitations are in
+[docs/RESULTS_AND_ANALYSIS.md](docs/RESULTS_AND_ANALYSIS.md).
+The integrated standalone report is [docs/REPORT.pdf](docs/REPORT.pdf), with
+editable Markdown in [docs/REPORT.md](docs/REPORT.md). Export instructions and
+the pending team peer-review checklist are in
+[docs/REPORT_REVIEW.md](docs/REPORT_REVIEW.md).
 
 ## Prototype Output
 

@@ -134,6 +134,7 @@ statistics, deck status, and a final total of five moves.
 
 | Date | Command/check | Result |
 |---|---|---|
+| 2026-12-06 | Report results and analysis | Figures checked against `data/summary.csv`; distribution distances recomputed for all four sizes; documented in `RESULTS_AND_ANALYSIS.md` |
 | 2026-12-06 | Million-turn strategy comparison and anomaly review | Documented in `STRATEGY_COMPARISON.md`; 80 dataset shapes/totals, unique seeds/count vectors, recurring leaders, and jail differences reviewed; no observed integrity defect |
 | 2026-12-06 | Results summary generation and independent CSV verification | Passed; 320 averages recomputed from all 80 input datasets, eight percentage totals equal 100, and all rankings verified; saved in `data/SUMMARY.md` and `data/summary.csv` |
 | 2026-12-06 | Strategy B batch generation | Passed; 40 labeled CSV datasets saved in `data/strategy-b`, 40 squares per file, counts sum to turns and percentages sum to 100 |
